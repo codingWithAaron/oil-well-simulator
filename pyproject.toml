@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+extend-exclude = ["well_simulator/operating_map/frontend"]
+
+[tool.ruff.lint]
+# Errors, unused code, import order, modern syntax, common bugs, naming.
+select = ["E", "F", "I", "UP", "B", "N"]

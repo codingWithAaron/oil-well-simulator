@@ -93,4 +93,3 @@ The model shows realistic trends but is not suitable for real operating decision
 - Add a machine learning model that corrects the physics model's errors, and
   measure whether it beats physics alone.
 - Save decisions to a database instead of the browser session.
-# oil-well-simulator

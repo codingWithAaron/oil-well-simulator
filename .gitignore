@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets, such as API keys
+.streamlit/secrets.toml
+.env
+
+# Node. The frontend dist folder is committed on purpose: the app needs it.
+node_modules/

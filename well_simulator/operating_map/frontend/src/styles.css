@@ -1,0 +1,167 @@
+/* The --st-* variables come from Streamlit, so the component follows its theme. */
+.operating-map {
+  --oil-color: #257de0;
+  --surface: var(--st-background-color);
+  --ink: var(--st-text-color);
+  --ink-muted: color-mix(in srgb, var(--ink) 70%, var(--surface));
+  --line: color-mix(in srgb, var(--ink) 25%, var(--surface));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+  color: var(--ink);
+  font-family: var(--st-font);
+  font-size: 14px;
+}
+
+/* Stack the readout under the map on narrow screens. */
+@media (max-width: 800px) {
+  .operating-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Map --- */
+
+.chart {
+  display: block;
+  width: 100%;
+}
+
+.chart:focus-visible {
+  outline: 2px solid var(--oil-color);
+  outline-offset: 2px;
+}
+
+.tick {
+  stroke: var(--line);
+}
+
+.tick-label,
+.axis-title {
+  fill: var(--ink-muted);
+  font-size: 14px;
+}
+
+.outside-limits {
+  fill: var(--surface);
+  fill-opacity: 0.75;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.marker-filled {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.marker-outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+/* A wider ring behind the outline keeps it visible on dark bands. */
+.marker-halo {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 6;
+}
+
+.pointer-target {
+  fill: transparent;
+  cursor: crosshair;
+  touch-action: none; /* Let touch drag the point instead of scrolling. */
+}
+
+/* --- Legend --- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.outside-swatch {
+  width: 16px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--oil-color) 15%, var(--surface));
+}
+
+.ramp {
+  display: inline-flex;
+}
+
+.ramp span {
+  width: 14px;
+  height: 12px;
+}
+
+/* --- Readout --- */
+
+.readout-title {
+  color: var(--ink-muted);
+}
+
+.readout-setting {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.readout dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin: 8px 0 16px;
+}
+
+/* Lets each limit's label and value line up in the list's two columns. */
+.limit {
+  display: contents;
+}
+
+.readout dt {
+  color: var(--ink-muted);
+}
+
+.readout dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout dd.exceeded {
+  color: var(--st-red-color);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--st-button-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  border-color: var(--ink);
+}
